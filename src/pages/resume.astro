@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
+import { markdownSyntaxPlugin } from "../lib/markdown-syntax-plugin";
+import rawContent from "../content/cv.md?raw";
+
+// Process markdown with custom plugin
+const result = await unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkRehype)
+  .use(markdownSyntaxPlugin)
+  .use(rehypeStringify)
+  .process(rawContent);
+
+const htmlContent = String(result);
+---
+
+<Layout title="Marijn van der Werf - Resume">
+  <main class="min-h-screen">
+    <article class="resume-content mx-auto">
+      <Fragment set:html={htmlContent} />
+    </article>
+  </main>
+</Layout>

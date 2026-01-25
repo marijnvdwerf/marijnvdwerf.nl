@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "@fontsource/ia-writer-quattro/400.css";
+@import "@fontsource/ia-writer-quattro/400-italic.css";
+@import "@fontsource/ia-writer-quattro/700.css";
+@import "@fontsource/ia-writer-quattro/700-italic.css";
+
+@theme {
+  --font-mono: "iA Writer Quattro", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Base styles - responsive font sizes */
+html {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (min-width: 440px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 1250px) {
+  html {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1660px) {
+  html {
+    font-size: 26px;
+  }
+}
+
+/* Light mode (default) */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #666666;
+  --color-marker: #999999;
+  --color-link: #0066cc;
+  --color-strikethrough: #888888;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1a1a1a;
+    --color-text: #e5e5e5;
+    --color-text-muted: #a0a0a0;
+    --color-marker: #707070;
+    --color-link: #6bb3ff;
+    --color-strikethrough: #888888;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Resume content container */
+.resume-content {
+  box-sizing: content-box;
+  max-width: 65ch;
+  /* Mobile: 2ch padding, inline markers */
+  padding: 3em 2ch;
+}
+
+@media (min-width: 440px) {
+  .resume-content {
+    /* 440px+: 4.5ch padding for hanging markers */
+    padding: 4.5em 4.5ch;
+  }
+}
+
+/* Marker base styles */
+.marker {
+  color: var(--color-marker);
+  font-weight: normal;
+  white-space: pre;
+}
+
+/* Heading markers: inline on mobile, hanging from 440px */
+.heading-container > .marker {
+  /* Mobile: inline */
+  position: static;
+}
+
+@media (min-width: 440px) {
+  .heading-container > .marker {
+    /* 440px+: hang to the left */
+    position: absolute;
+    right: 100%;
+  }
+}
+
+/* List markers: outdented by 2ch */
+.list-item > .marker {
+  position: absolute;
+  right: 100%;
+}
+
+/* Inline syntax markers (for bold, italic, etc) */
+.syntax-marker {
+  color: var(--color-marker);
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: none;
+}
+
+/* Link URL display */
+.link-url {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+/* Heading containers - no size change, just bold */
+.heading-container {
+  position: relative;
+  font-weight: bold;
+  /* Vertical rhythm: 1 blank line before, 0 after */
+  margin-top: 1.5em;
+  margin-bottom: 0;
+}
+
+/* First element should not have top margin */
+.resume-content > :first-child {
+  margin-top: 0;
+}
+
+/* List styling - indented by 2ch, with space for hanging marker */
+.custom-list {
+  list-style: none;
+  padding-left: 2ch;
+  margin-left: 0;
+  /* Vertical rhythm: whole line */
+  margin-top: 1.5em;
+  margin-bottom: 0;
+}
+
+/* List directly after heading: less top margin */
+.heading-container + .custom-list {
+  margin-top: 0;
+}
+
+.list-item {
+  position: relative;
+  margin-bottom: 0.5em;
+}
+
+.list-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Nested lists */
+.list-item > .custom-list {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Paragraphs - vertical rhythm: whole line */
+p {
+  margin-top: 1.5em;
+  margin-bottom: 0;
+}
+
+/* No top margin when following certain elements */
+.resume-content > p:first-child,
+.heading-container + p {
+  margin-top: 0;
+}
+
+/* Horizontal rule container */
+.hr-container {
+  color: var(--color-marker);
+  /* 1 blank line above and below */
+  margin-top: 1.5em;
+  margin-bottom: 0;
+}
+
+/* Strong (bold) */
+strong {
+  font-weight: bold;
+}
+
+/* Emphasis (italic) */
+em {
+  font-style: italic;
+}
+
+/* Strikethrough */
+del {
+  text-decoration: line-through;
+  color: var(--color-strikethrough);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover .link-url {
+  text-decoration: underline;
+}
