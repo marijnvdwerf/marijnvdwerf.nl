@@ -1,9 +1,3 @@
-Hi, I'm Marijn.
-
-I'm a ~~Developer~~ ~~Designer~~ Unicorn with a love for making people's everyday tasks easier.
-
----
-
 ## Education
 
 ### IDEO U (Certificate Programs) 2025
@@ -45,7 +39,7 @@ Joined the in-house team of a consultancy firm; worked on various large (ongoing
 - **Fernita (PHP, Laravel, TypeScript, React, AWS, CI)**\
   Introduced continuous integration and unit testing. Coached other team members on test-driven development. Designed user flows based on technical requirements. Initiated creation of a live 'Component Library' or 'Storybook' in order to simplify component development workflow.
 - **Resurs Gröna Lån (Python, CI, Docker, AWS)**\
-  Took over an existing microservice-based platform. Collaborating with the customer to understand their needs and plans with the product, in order to ‘cut the fat’ and make it more maintainable.
+  Took over an existing microservice-based platform. Collaborating with the customer to understand their needs and plans with the product, in order to 'cut the fat' and make it more maintainable.
 - **Phystec Pedatim (CI, DevOps, Docker, Ansible, Node.js)**\
   Migrated a customer away from AWS to their own infrastructure. Introduced CI-pipelines for testing, releasing and deployment of both server-side and client-side applications.
 

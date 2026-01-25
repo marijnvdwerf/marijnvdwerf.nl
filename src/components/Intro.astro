@@ -1,0 +1,204 @@
+---
+// Intro component with typing animation
+---
+
+<header class="intro">
+  <p class="intro-text">Hi, I'm Marijn.</p>
+  <p class="intro-text intro-overlap">
+    <span class="intro-placeholder" aria-hidden="true">I'm a <span class="strike"><span class="syntax-marker">~~</span>designer<span class="syntax-marker">~~</span></span> <span class="strike"><span class="syntax-marker">~~</span>developer<span class="syntax-marker">~~</span></span> <span class="rainbow"><span class="rainbow-marker">**</span>unicorn<span class="rainbow-marker">**</span></span>.</span>
+    <span class="intro-typing"><span id="hero"></span></span>
+  </p>
+</header>
+
+<style>
+  .intro {
+    margin-bottom: 3em;
+  }
+
+  .intro-text {
+    margin: 0;
+  }
+
+  .intro-overlap {
+    position: relative;
+  }
+
+  .intro-placeholder {
+    visibility: hidden;
+  }
+
+  .intro-typing {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* TypeIt cursor styling */
+  :global(.ti-cursor) {
+    --ti-cursor-color: var(--color-link);
+    font-weight: normal;
+    animation: blink 1s step-end infinite !important;
+    user-select: none;
+  }
+
+  :global(.ti-cursor.hidden) {
+    opacity: 0;
+    animation: none !important;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Selection highlight */
+  :global(.selecting) {
+    background: color-mix(in srgb, var(--color-link) 30%, transparent);
+  }
+
+  /* Strikethrough text */
+  :global(.strike) {
+    color: var(--color-strikethrough);
+    text-decoration: line-through;
+  }
+
+  :global(.syntax-marker) {
+    color: var(--color-marker);
+  }
+
+  :global(.strike .syntax-marker) {
+    text-decoration: none;
+  }
+
+  /* Rainbow text effect */
+  :global(.rainbow) {
+    background: linear-gradient(
+      90deg,
+      #F79533,
+      #F37055,
+      #EF4E7B,
+      #A166AB,
+      #5073B8,
+      #1098AD,
+      #07B39B,
+      #6DBA82,
+      #F79533
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow-move 8s linear infinite;
+  }
+
+  @keyframes rainbow-move {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+</style>
+
+<script>
+  import TypeIt from 'typeit';
+
+  function hideCursor() {
+    document.querySelector('.ti-cursor')?.classList.add('hidden');
+  }
+
+  function showCursor() {
+    document.querySelector('.ti-cursor')?.classList.remove('hidden');
+  }
+
+  function wrapWordInSpan(element: HTMLElement, word: string, className: string): void {
+    const html = element.innerHTML;
+    const cursorMatch = html.match(/<span class="ti-cursor[^"]*"[^>]*>.*?<\/span>/);
+    const cursor = cursorMatch ? cursorMatch[0] : '';
+    const textWithoutCursor = html.replace(cursor, '');
+
+    // Find the last occurrence of the word and wrap it
+    const lastIndex = textWithoutCursor.lastIndexOf(word);
+    if (lastIndex !== -1) {
+      const before = textWithoutCursor.slice(0, lastIndex);
+      const after = textWithoutCursor.slice(lastIndex + word.length);
+      element.innerHTML = before + `<span class="${className}">${word}</span>` + after + cursor;
+    }
+  }
+
+  function replaceWithStrike(element: HTMLElement, word: string): void {
+    const html = element.innerHTML;
+    const selectingSpan = `<span class="selecting">${word}</span>`;
+    const strikeHtml = `<span class="selecting strike"><span class="syntax-marker">~~</span>${word}<span class="syntax-marker">~~</span></span>`;
+    element.innerHTML = html.replace(selectingSpan, strikeHtml);
+  }
+
+  function deselectStrike(element: HTMLElement): void {
+    const selected = element.querySelector('.selecting.strike');
+    selected?.classList.remove('selecting');
+  }
+
+  function replaceWithRainbow(element: HTMLElement, word: string): void {
+    const html = element.innerHTML;
+    const selectingSpan = `<span class="selecting">${word}</span>`;
+    const rainbowHtml = `<span class="selecting rainbow"><span class="rainbow-marker">**</span>${word}<span class="rainbow-marker">**</span></span>`;
+    element.innerHTML = html.replace(selectingSpan, rainbowHtml);
+  }
+
+  function deselectRainbow(element: HTMLElement): void {
+    const selected = element.querySelector('.selecting.rainbow');
+    selected?.classList.remove('selecting');
+  }
+
+  new TypeIt('#hero', {
+    speed: 80,
+    startDelay: 800,
+    cursor: true,
+    cursorChar: '|',
+    html: true,
+  })
+    .type("I'm a designer")
+    .pause(600)
+    .exec(async (instance) => {
+      hideCursor();
+      wrapWordInSpan(instance.getElement(), 'designer', 'selecting');
+    })
+    .pause(500)
+    .exec(async (instance) => {
+      replaceWithStrike(instance.getElement(), 'designer');
+    })
+    .pause(300)
+    .exec(async (instance) => {
+      deselectStrike(instance.getElement());
+      showCursor();
+    })
+    .type(' developer')
+    .pause(600)
+    .exec(async (instance) => {
+      hideCursor();
+      wrapWordInSpan(instance.getElement(), 'developer', 'selecting');
+    })
+    .pause(500)
+    .exec(async (instance) => {
+      replaceWithStrike(instance.getElement(), 'developer');
+    })
+    .pause(300)
+    .exec(async (instance) => {
+      deselectStrike(instance.getElement());
+      showCursor();
+    })
+    .type(' unicorn')
+    .pause(600)
+    .exec(async (instance) => {
+      hideCursor();
+      wrapWordInSpan(instance.getElement(), 'unicorn', 'selecting');
+    })
+    .pause(500)
+    .exec(async (instance) => {
+      replaceWithRainbow(instance.getElement(), 'unicorn');
+    })
+    .pause(300)
+    .exec(async (instance) => {
+      deselectRainbow(instance.getElement());
+      showCursor();
+    })
+    .type('.')
+    .go();
+</script>

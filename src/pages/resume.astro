@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Intro from "../components/Intro.astro";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -23,6 +24,7 @@ const htmlContent = String(result);
 <Layout title="Marijn van der Werf - Resume">
   <main class="min-h-screen">
     <article class="resume-content mx-auto">
+      <Intro />
       <Fragment set:html={htmlContent} />
     </article>
   </main>

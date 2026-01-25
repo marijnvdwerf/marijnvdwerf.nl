@@ -34,25 +34,23 @@ html {
   }
 }
 
-/* Light mode (default) */
+/* Light mode: clean tech minimal */
 :root {
   --color-bg: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-muted: #666666;
-  --color-marker: #999999;
-  --color-link: #0066cc;
-  --color-strikethrough: #888888;
+  --color-text: #333333;
+  --color-marker: #a0aab0;
+  --color-link: #009fda;
+  --color-strikethrough: #a0aab0;
 }
 
-/* Dark mode */
+/* Dark mode: inverted tech minimal */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-bg: #1a1a1a;
-    --color-text: #e5e5e5;
-    --color-text-muted: #a0a0a0;
-    --color-marker: #707070;
-    --color-link: #6bb3ff;
-    --color-strikethrough: #888888;
+    --color-text: #e0e0e0;
+    --color-marker: #606870;
+    --color-link: #00b8ff;
+    --color-strikethrough: #606870;
   }
 }
 
