@@ -5,7 +5,7 @@
 <header class="intro">
   <p class="intro-text">Hi, I'm Marijn.</p>
   <p class="intro-text intro-overlap">
-    <span class="intro-placeholder" aria-hidden="true">I'm a <span class="strike"><span class="syntax-marker">~~</span>designer<span class="syntax-marker">~~</span></span> <span class="strike"><span class="syntax-marker">~~</span>developer<span class="syntax-marker">~~</span></span> <span class="rainbow"><span class="rainbow-marker">**</span>unicorn<span class="rainbow-marker">**</span></span>.</span>
+    <span class="intro-placeholder" aria-hidden="true">I'm a <span class="strike"><span class="syntax-marker">~~</span>designer<span class="syntax-marker">~~</span></span> <span class="strike"><span class="syntax-marker">~~</span>developer<span class="syntax-marker">~~</span></span> <span class="rainbow">**unicorn**</span></span>
     <span class="intro-typing"><span id="hero"></span></span>
   </p>
 </header>
@@ -23,14 +23,18 @@
     position: relative;
   }
 
-  .intro-placeholder {
-    visibility: hidden;
-  }
-
   .intro-typing {
+    display: none;
     position: absolute;
     left: 0;
+    right: 0;
     top: 0;
+    bottom: 0;
+    background: var(--color-bg);
+  }
+
+  :global(.js) .intro-typing {
+    display: block;
   }
 
   /* TypeIt cursor styling */
@@ -100,6 +104,8 @@
 <script>
   import TypeIt from 'typeit';
 
+  document.documentElement.classList.add('js');
+
   function hideCursor() {
     document.querySelector('.ti-cursor')?.classList.add('hidden');
   }
@@ -138,7 +144,7 @@
   function replaceWithRainbow(element: HTMLElement, word: string): void {
     const html = element.innerHTML;
     const selectingSpan = `<span class="selecting">${word}</span>`;
-    const rainbowHtml = `<span class="selecting rainbow"><span class="rainbow-marker">**</span>${word}<span class="rainbow-marker">**</span></span>`;
+    const rainbowHtml = `<span class="selecting rainbow">**${word}**</span>`;
     element.innerHTML = html.replace(selectingSpan, rainbowHtml);
   }
 
@@ -199,6 +205,5 @@
       deselectRainbow(instance.getElement());
       showCursor();
     })
-    .type('.')
     .go();
 </script>
