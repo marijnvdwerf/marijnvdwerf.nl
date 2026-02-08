@@ -21,16 +21,18 @@
 
   .intro-overlap {
     position: relative;
+    text-wrap: balance;
+  }
+
+  :global(.js) .intro-placeholder {
+    visibility: hidden;
   }
 
   .intro-typing {
     display: none;
     position: absolute;
     left: 0;
-    right: 0;
     top: 0;
-    bottom: 0;
-    background: var(--color-bg);
   }
 
   :global(.js) .intro-typing {
