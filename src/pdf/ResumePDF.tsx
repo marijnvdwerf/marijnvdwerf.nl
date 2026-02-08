@@ -432,7 +432,7 @@ const Header = () => (
         <Text style={styles.strikeText}>developer</Text>
         <Text style={styles.marker}>~~</Text>
         {'\n'}
-        <RainbowText text="unicorn" />
+        <RainbowText text="builder" />
         {'\n '}
       </Text>
     </View>

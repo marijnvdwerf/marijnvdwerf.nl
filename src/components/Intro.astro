@@ -5,7 +5,7 @@
 <header class="intro">
   <p class="intro-text">Hi, I'm Marijn.</p>
   <p class="intro-text intro-overlap">
-    <span class="intro-placeholder" aria-hidden="true">I'm a <span class="strike"><span class="syntax-marker">~~</span><span class="strike-text">designer</span><span class="syntax-marker">~~</span></span> <span class="strike"><span class="syntax-marker">~~</span><span class="strike-text">developer</span><span class="syntax-marker">~~</span></span> <span class="rainbow">**unicorn**</span></span>
+    <span class="intro-placeholder" aria-hidden="true">I'm a <span class="strike"><span class="syntax-marker">~~</span><span class="strike-text">designer</span><span class="syntax-marker">~~</span></span> <span class="strike"><span class="syntax-marker">~~</span><span class="strike-text">developer</span><span class="syntax-marker">~~</span></span> <span class="rainbow">**builder**</span></span>
     <span class="intro-typing"><span id="hero"></span></span>
   </p>
 </header>
@@ -190,15 +190,15 @@
       deselectStrike(instance.getElement());
       showCursor();
     })
-    .type(' unicorn')
+    .type(' builder')
     .pause(600)
     .exec(async (instance) => {
       hideCursor();
-      wrapWordInSpan(instance.getElement(), 'unicorn', 'selecting');
+      wrapWordInSpan(instance.getElement(), 'builder', 'selecting');
     })
     .pause(500)
     .exec(async (instance) => {
-      replaceWithRainbow(instance.getElement(), 'unicorn');
+      replaceWithRainbow(instance.getElement(), 'builder');
     })
     .pause(300)
     .exec(async (instance) => {
