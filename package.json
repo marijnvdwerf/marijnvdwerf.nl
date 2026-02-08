@@ -12,7 +12,7 @@
     "@fontsource/ia-writer-quattro": "^5.2.5",
     "@react-pdf/renderer": "^4.3.2",
     "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.15",
+    "astro": "^5.17.1",
     "iA-Fonts": "github:iaolo/iA-Fonts",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
@@ -24,7 +24,7 @@
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@types/node": "^25.0.10",
-    "@types/react": "^19.2.9"
+    "@types/node": "^25.2.2",
+    "@types/react": "^19.2.13"
   }
 }
