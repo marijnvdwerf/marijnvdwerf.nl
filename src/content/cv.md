@@ -27,9 +27,9 @@ Mediahuis is one of the two largest publishing houses in the Netherlands. Workin
 - **Rapid concept validation**\
   Built live prototypes during stakeholder meetings to make abstract ideas testable. Used working demos to accelerate conversations and test assumptions before committing to full development.
 - **AI Integration & Workflow Exploration**\
-  Explored agentic approaches to system management and content operations. Prototyped internal AI tooling and structured automation workflows, combining AI-strengths with human oversight.
+  Explored agentic approaches to system management and content operations. Prototyped internal AI tooling and structured automation workflows, combining AI strengths with human oversight.
 - **Content migration**\
-  Led end-to-end migration of 10 years worth of unstructured content across 10 brand sites to Gutenberg block-based content. Designed test-driven approach to validate content parity and introduced AI-assistance paired with a human-in-the-loop workflow, focusing on keeping the mental burden as low as possible.
+  Led end-to-end migration of 10 years' worth of unstructured content across 10 brand sites to Gutenberg block-based content. Designed test-driven approach to validate content parity and introduced AI-assistance paired with a human-in-the-loop workflow, focusing on keeping the mental burden as low as possible.
 
 
 ### Full-stack engineer (EC Solutions)  2021 – 2022
@@ -39,7 +39,7 @@ Joined the in-house team of a consultancy firm; worked on various large (ongoing
 - **Fernita (PHP, Laravel, TypeScript, React, AWS, CI)**\
   Introduced continuous integration and unit testing. Coached other team members on test-driven development. Designed user flows based on technical requirements. Initiated creation of a live 'Component Library' or 'Storybook' in order to simplify component development workflow.
 - **Resurs Gröna Lån (Python, CI, Docker, AWS)**\
-  Took over an existing microservice-based platform. Collaborating with the customer to understand their needs and plans with the product, in order to 'cut the fat' and make it more maintainable.
+  Took over an existing microservice-based platform. Collaborated with the customer to understand their needs and plans with the product, in order to 'cut the fat' and make it more maintainable.
 - **Phystec Pedatim (CI, DevOps, Docker, Ansible, Node.js)**\
   Migrated a customer away from AWS to their own infrastructure. Introduced CI-pipelines for testing, releasing and deployment of both server-side and client-side applications.
 
@@ -52,13 +52,13 @@ Joined the in-house team of a consultancy firm; worked on various large (ongoing
 - **Frontend development (ZuidWest) (Tailwind, PHP, WordPress)  2021**\
   Implemented design using Tailwind CSS based on rough mockups. Developed using an agile approach, refining as the site was taking shape.
 - **Freelance Developer (Mediahuis) (Devops/PHP)  2014 – 2017, 2018**\
-  Involvement varied from frontend development to handling a server platform migration. Cleaning up deployment workflow and general site maintenance.
+  Involvement varied from frontend development to handling a server platform migration. Cleaned up deployment workflow and general site maintenance.
 - **Interaction Design Graduate (JouwWeb.nl) (PHP, UX, JS)  spring 2014**\
-  Focused on making a desktop-based web application usable for mobile users; focused on prototyping, user research and usability testing.
+  Focused on making a desktop-based web application usable for mobile users through prototyping, user research and usability testing.
 - **Mobile Development Intern (Philips Innovation Services)  fall 2012**\
-  Research and prototype using various cross-platform options for mobile apps.
+  Researched and prototyped various cross-platform options for mobile apps.
 - **Student assistant PHP (Fontys Hogeschool ICT)  2011 – 2013**\
-  Help fellow students with PHP courses, pointing them in the right direction and helping them to find out what was the issue when they got stuck.
+  Helped fellow students with PHP courses, pointing them in the right direction and helping them find out what the issue was when they got stuck.
 
 ---
 
