@@ -7,7 +7,7 @@
         "@fontsource/ia-writer-quattro": "^5.2.5",
         "@react-pdf/renderer": "^4.3.2",
         "@tailwindcss/vite": "^4.1.18",
-        "astro": "^5.16.15",
+        "astro": "^5.17.1",
         "iA-Fonts": "github:iaolo/iA-Fonts",
         "rehype-stringify": "^10.0.1",
         "remark-gfm": "^4.0.1",
@@ -19,8 +19,8 @@
         "unist-util-visit": "^5.1.0",
       },
       "devDependencies": {
-        "@types/node": "^25.0.10",
-        "@types/react": "^19.2.9",
+        "@types/node": "^25.2.3",
+        "@types/react": "^19.2.13",
       },
     },
   },
@@ -301,7 +301,7 @@
 
     "@types/nlcst": ["@types/nlcst@2.0.3", "", { "dependencies": { "@types/unist": "*" } }, "sha512-vSYNSDe6Ix3q+6Z7ri9lyWqgGhJTmzRjZRqyq15N0Z/1/UnVsno9G/N40NBijoYx2seFDIl0+B2mgAb9mezUCA=="],
 
-    "@types/node": ["@types/node@25.2.2", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-BkmoP5/FhRYek5izySdkOneRyXYN35I860MFAGupTdebyE66uZaR+bXLHq8k4DirE5DwQi3NuhvRU1jqTVwUrQ=="],
+    "@types/node": ["@types/node@25.2.3", "", { "dependencies": { "undici-types": "~7.16.0" } }, "sha512-m0jEgYlYz+mDJZ2+F4v8D1AyQb+QzsNqRuI7xg1VQX/KlKS0qT9r1Mo16yo5F/MtifXFgaofIFsdFMox2SxIbQ=="],
 
     "@types/react": ["@types/react@19.2.13", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-KkiJeU6VbYbUOp5ITMIc7kBfqlYkKA5KhEHVrGMmUUMt7NeaZg65ojdPk+FtNrBAOXNVM5QM72jnADjM+XVRAQ=="],
 
